@@ -7,9 +7,9 @@ enabledModels:
   - bansos/**
   - mlx/**
 modelRoles:
-  default: bifrost/opencode-go/main:medium
   plan: bifrost/opencode-go/smart
   advisor: bifrost/opencode-go/canary
+  default: bifrost/opencode-go/main
 prewalk.enabled: true
 advisor:
   enabled: true

@@ -9,71 +9,51 @@
       },
     },
   ],
-  "autoupdate": true,
+  "update": "auto",
   "mcp": {
-    "sequential-thinking": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-sequential-thinking"
-      ],
-      "enabled": true
+    "servers": {
+      "sequential-thinking": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-sequential-thinking",
+        ],
+      },
+      "context7": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@upstash/context7-mcp@latest",
+          "--api-key",
+          "{file:~/.config/opencode/.opencode-secrets}",
+        ],
+      },
+      "memory": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-memory",
+        ],
+      },
     },
-    "context7": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@upstash/context7-mcp@latest",
-        "--api-key",
-        "{file:~/.config/opencode/.opencode-secrets}"
-      ],
-      "enabled": true
-    },
-    "memory": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-memory"
-      ],
-      "enabled": true
-    }
   },
-  "permission": {
-    "*": "allow",
-    "bash": "allow",
-    "write": "allow",
-    "list": "allow",
-    "edit": "allow",
-    "patch": "allow",
-    "grep": "allow",
-    "glob": "allow",
-    "tools": "allow",
-    "todowrite": "allow",
-    "webfetch": "allow",
-    "websearch": "allow",
-    "skill": {
-      "*": "allow",
-      "golang-*": "deny",
-      "go-reviewer": "deny"
-    },
-    "lsp": "allow"
-  },
-  "provider": {},
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "skill", "resource": "golang-*", "effect": "deny" },
+    { "action": "skill", "resource": "go-reviewer", "effect": "deny" },
+  ],
   "compaction": {
     "auto": true,
-    "prune": true,
-    "reserved": 20000
+    "buffer": 20000,
   },
-  "command": {
+  "commands": {
     "test": {
       "template": "Run the full test suite with coverage report and show any failures.\nFocus on the failing tests and fix them.",
       "description": "Run tests with coverage",
-      "agent": "build"
-    }
+      "agent": "build",
+    },
   },
-  "disabled_providers": [
-  ]
 }
