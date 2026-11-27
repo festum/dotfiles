@@ -130,7 +130,21 @@ is_runnable poetry && { _bashrc_poetry_comp=${XDG_DATA_HOME:-~/.local/share}/bas
 is_runnable pyenv && export PYENV_ROOT=${PYENV_ROOT:-$HOME/.pyenv} && [ -d $PYENV_ROOT/shims ] && export PATH=$PYENV_ROOT/shims:$PATH
 pyenv() { unset -f pyenv; eval "$(command pyenv init -)"; [ -d "$(command pyenv root)/plugins/pyenv-virtualenv" ] || git clone https://github.com/pyenv/pyenv-virtualenv.git "$(command pyenv root)/plugins/pyenv-virtualenv" && eval "$(command pyenv virtualenv-init -)"; pyenv "$@"; }
 
-export PROMPT_COMMAND="history -a; history -n; printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'; $PROMPT_COMMAND"
+# hx and other full-screen programs turn on xterm mouse tracking. Reports the terminal already
+# wrote while they shut down reach readline as keystrokes and run as commands:
+# "^[[<35;24;10M" -> "35: command not found". Turn every mode off at each prompt (1015 was missing)
+# and swallow report sequences through key bindings, so pasted text stays untouched.
+_mouse_off() { printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l'; }
+
+_sgr_mouse_eat() {
+    local c
+    while IFS= read -rsn1 -t 0.05 c; do [[ $c == [Mm] ]] && break; done
+}
+_x10_mouse_eat() { local i; for i in 1 2 3; do IFS= read -rsn1 -t 0.05 || break; done; }
+bind -x '"\e[<": _sgr_mouse_eat'
+bind -x '"\e[M": _x10_mouse_eat'
+
+export PROMPT_COMMAND="_mouse_off; history -a; history -n; $PROMPT_COMMAND"
 
 if [[ "$(uname)" == "Darwin" ]]; then
     [[ ! -f $HOME/.bash_profile ]] && echo source $HOME/.bashrc > $HOME/.bash_profile

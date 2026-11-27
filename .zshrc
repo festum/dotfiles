@@ -79,4 +79,25 @@ bindkey '^[a' beginning-of-line
 bindkey '^[e' end-of-line
 unsetopt correct_all
 setopt ksh_glob
+
+# hx and other full-screen programs turn on xterm mouse tracking. Reports the terminal already
+# wrote while they shut down reach ZLE as keystrokes and run as commands:
+# "^[[<35;24;10M" -> "zsh: command not found: 35". Turn every mode off at each prompt and swallow
+# report sequences through widgets, so pasted text stays untouched.
+_mouse_off() { printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l'; }
+
+_sgr_mouse_eat() {
+    local c
+    while read -rsk 1 -t 0.05 c; do [[ $c == [Mm] ]] && break; done
+    zle -R
+}
+_x10_mouse_eat() { local i; for i in 1 2 3; do read -rsk 1 -t 0.05 || break; done; zle -R }
+zle -N _sgr_mouse_eat
+zle -N _x10_mouse_eat
+bindkey '^[[<' _sgr_mouse_eat
+bindkey '^[[M' _x10_mouse_eat
+
+_precmd_mouse_off() { _mouse_off }
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _precmd_mouse_off
 # export ARCHFLAGS="-arch x86_64"
