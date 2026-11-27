@@ -4,7 +4,6 @@ hideThinkingBlock: true
 omitThinking: true
 enabledModels:
   - bifrost/**
-  - bansos/**
   - mlx/**
 modelRoles:
   plan: bifrost/opencode-go/smart
@@ -16,6 +15,9 @@ advisor:
   reviewInterval: 3
   reviewMode: agent-end
 checkpoint.enabled: false
+edit:
+  modelVariants:
+    bifrost/: replace
 plan.defaultOnStartup: false
 hindsight:
   apiUrl: https://hindsight.bombay-city.ts.net
@@ -33,7 +35,9 @@ statusLine:
   separator: powerline-thin
   contextLine: percentage
 retry.maxRetries: 2
-theme.dark: dark-twilight
+theme:
+  dark: onyx
+  light: light
 task.showResolvedModelBadge: true
 tools:
   artifactSpillThreshold: 20

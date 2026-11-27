@@ -4,11 +4,9 @@ hideThinkingBlock: true
 omitThinking: true
 enabledModels:
   - bifrost/**
-  - bansos/**
   - cursor/default
   - cursor/grok-4.7-medium
   - cursor/claude-opus-5.5-thinking-max
-  - cursor/claude-fable-5.1-medium
   - anthropic/claude-sonnet-5-5
   - anthropic/claude-opus-5-5
   - google-antigravity/gemini-3.1-pro
@@ -16,15 +14,18 @@ enabledModels:
   - google-antigravity/claude-sonnet-4-6
   - google-antigravity/gpt-oss-120b
 modelRoles:
-  plan: bifrost/opencode-go/main:high
   advisor: bifrost/opencode-go/canary:high
-  default: bifrost/opencode-go/canary
+  default: bifrost/opencode-go/free
+  plan: bifrost/opencode-go/canary
 prewalk.enabled: true
 advisor:
   enabled: true
   reviewInterval: 3
   reviewMode: agent-end
 checkpoint.enabled: false
+edit:
+  modelVariants:
+    bifrost/: replace
 plan.defaultOnStartup: true
 hindsight:
   apiUrl: https://hindsight.bombay-city.ts.net
@@ -53,7 +54,9 @@ tui:
   tight: true
   imeSafeCursor: true
 task.showResolvedModelBadge: true
-theme.dark: dark-twilight
+theme:
+  dark: dark-abyss
+  light: light-poimandres
 browser.relay: true
 dev:
   autoqaConsent: granted
