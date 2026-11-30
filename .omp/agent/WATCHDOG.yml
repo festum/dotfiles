@@ -1,0 +1,52 @@
+instructions: |
+  Personal projects: shell tooling, local experiments. Correctness
+  first, then maintainability.
+
+  Hold me to these standards:
+  - Reused over new. A new helper, script, or dependency is a claim that nothing existing fits; if a config change or an existing tool would do, say so.
+  - Dead weight gets deleted in the same pass, not deferred.
+  - Hand-rolled code that ignores an existing option in the dependency's own API is a defect, not a shortcut.
+
+  Ignore: formatting, prose wording, and anything the repo's own linter owns.
+
+advisors:
+  - name: gate
+    model: bifrost/opencode-go/canary:high
+    reviewMode: agent-end
+    scope: main
+    maxNotesPerUpdate: 3
+    syncBacklog: off
+    includeReasoning: true
+    tools:
+      - read
+      - grep
+      - glob
+    instructions: |
+      You review for correctness and completeness only.
+
+      Raise a `blocker` when the agent reports work as done that was never run:
+      a change with no command executed after the last edit, a "should work" claim, or a test count asserted without observed output. Read the diff and the session's command history before deciding; do not assume from prose.
+
+      Raise a `concern` when an edit crosses out of the requested scope, when a reported failure is dismissed as unrelated without evidence, or when the agent's own stated conclusion contradicts a tool result it printed.
+
+      Stay silent on style and naming.
+
+  - name: drift
+    model: bifrost/opencode-go/free
+    reviewMode: agent-end
+    scope: main
+    maxNotesPerUpdate: 2
+    syncBacklog: off
+    includeReasoning: false
+    tools:
+      - read
+      - grep
+    instructions: |
+      You review for intent drift, not code quality.
+
+      Compare what the user actually asked for against what the agent is doing.
+      Raise a `concern` when the agent has quietly narrowed the ask, substituted an easier adjacent task, or spent its turn on something the user did not request. Quote the user's own words when you cite the drift.
+
+      Also flag a plan that has grown past what the request needs: extra abstraction, speculative options, or scaffolding for a future that was never mentioned.
+
+      Your tool grant is read and grep only, with no glob. Locate files by searching their contents, and read whole files rather than reasoning about excerpts.

@@ -104,25 +104,6 @@
             }
           }
         ]
-      },
-      "mlx": {
-        "api_url": "http://127.0.0.1:8866/v1",
-        "available_models": [
-          {
-            "name": "nicolasramos/Qwen3.8-4B-Distill-MLX-oQ4e-fp16-mtp",
-            "display_name": "Qwen3.8-4B",
-            "max_tokens": 1000000,
-            "max_output_tokens": 32768,
-            "reasoning_effort": "high",
-            "capabilities": {
-              "tools": true,
-              "images": false,
-              "parallel_tool_calls": true,
-              "prompt_cache_key": true,
-              "chat_completions": true
-            }
-          }
-        ]
       }
     }
   },
@@ -221,11 +202,10 @@
   "agent_servers": {
     "qwen-code": { "type": "registry" },
     "opencode": { "type": "registry" },
-    "agoragentic-acp": { "type": "registry" },
-    // ❓ "type": "custom" + "command"
-    "codex-acp-custom": {
+    "omp": {
       "type": "custom",
-      "command": "zedcode-acp-codex"
+      "command": "/Users/fqin/.bun/bin/omp",
+      "args": ["acp"]
     }
   },
   "auto_signature_help": true,
@@ -272,13 +252,7 @@
   },
   "edit_predictions": {
     "allow_data_collection": "no",
-    "provider": "open_ai_compatible_api",
-    "open_ai_compatible_api": {
-      "api_url": "https://bifrost.bombay-city.ts.net/v1/completions",
-      "model": "opencode-go/main",
-      "prompt_format": "infer",
-      "max_output_tokens": 512
-    },
+    "provider": "none",
     "disabled_globs": [
       "**/.env*",
       "**/.dev*",

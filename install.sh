@@ -192,7 +192,9 @@ dotfiles=(
   .opencommit
   .omp/agent/config.yml
   .omp/agent/models.yml
+  .omp/agent/WATCHDOG.yml
   .omp/profiles/work/agent/config.yml
+  .omp/profiles/work/agent/WATCHDOG.yml
 )
 for file in "${dotfiles[@]}"; do
   link "$file"
