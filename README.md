@@ -9,7 +9,7 @@ git clone git@github.com:festum/dotfiles.git ~/Repo/dotfiles
 ~/Repo/dotfiles/install.sh
 ```
 
-The installer links configs into `$HOME` and bootstraps shell plugins. The zsh prompt uses Oh My Zsh's `robbyrussell` theme. Optional Linux fonts: `~/Repo/dotfiles/install-nerdfonts.sh`.
+The installer links configs into `$HOME` and bootstraps shell plugins. The zsh prompt uses Oh My Zsh's `robbyrussell` theme. Optional Nerd Fonts (macOS, Linux, Termux): `~/Repo/dotfiles/install-nerdfonts.sh`.
 
 ## Local overrides
 
