@@ -2,54 +2,50 @@ setupVersion: 3
 defaultThinkingLevel: medium
 hideThinkingBlock: true
 omitThinking: true
+textVerbosity: low
+personality: pragmatic
 enabledModels:
   - bifrost/**
   - mlx/**
 modelRoles:
-  plan: bifrost/opencode-go/smart
-  advisor: bifrost/opencode-go/canary
   default: bifrost/opencode-go/main
-prewalk.enabled: true
+  plan: bifrost/opencode-go/muse-spark-1.3-contributor:xhigh
+  advisor: bifrost/opencode-go/muse-spark-1.3-contributor
+  smol: bifrost/opencode-go/main:low
+  commit: bifrost/opencode-go/hy4-flash
+  vision: bifrost/opencode-go/mimo-v2.6-flash
+  title: bifrost/opencode-go/main
 advisor:
   enabled: true
   reviewInterval: 3
   reviewMode: agent-end
-checkpoint.enabled: false
 edit:
   modelVariants:
     bifrost/: replace
-plan.defaultOnStartup: false
 hindsight:
   apiUrl: https://hindsight.bombay-city.ts.net
   bankId: pi-s0
   scoping: global
   recallTimeoutMs: 180000
-compaction.supersedeReads: false
-providers.streamIdleTimeoutSeconds: 120
-startup.quiet: true
-textVerbosity: low
-personality: pragmatic
+  requestTimeoutMs: 30000
+  reflectTimeoutMs: 120000
 statusLine:
   preset: compact
   compactThinkingLevel: true
   separator: powerline-thin
   contextLine: percentage
-retry.maxRetries: 2
 theme:
   dark: onyx
   light: light
-task.showResolvedModelBadge: true
 tools:
   artifactSpillThreshold: 20
   artifactHeadBytes: 10
   artifactTailBytes: 10
-composer.shape: borderless
 tui:
   textSizing: true
   renderMermaid: true
   tight: true
   imeSafeCursor: true
-browser.relay: true
 dev:
   autoqaConsent: granted
 providers:
@@ -57,11 +53,29 @@ providers:
   streamIdleTimeoutSeconds: 120
 memory:
   backend: hindsight
-  hindsight:
-    bankId: pi-s0
-    scoping: global
-    retainEveryNTurns: 10
-    retainOverlapTurns: 5
-    recallBudget: low
 update:
   auto: auto
+prewalk:
+  enabled: true
+  into: "@default:low"
+checkpoint:
+  enabled: false
+plan:
+  defaultOnStartup: false
+compaction:
+  supersedeReads: false
+startup:
+  quiet: true
+retry:
+  maxRetries: 2
+task:
+  showResolvedModelBadge: true
+composer:
+  shape: borderless
+  predictions: false
+browser:
+  relay: true
+recap:
+  enabled: false
+title:
+  generator: fork

@@ -11,7 +11,7 @@ instructions: |
 
 advisors:
   - name: gate
-    model: bifrost/opencode-go/canary:high
+    model: bifrost/opencode-go/muse-spark-1.3-contributor:xhigh
     reviewMode: agent-end
     scope: main
     maxNotesPerUpdate: 3
@@ -32,7 +32,7 @@ advisors:
       Stay silent on style and naming.
 
   - name: drift
-    model: bifrost/opencode-go/free
+    model: bifrost/opencode-go/canary:high
     reviewMode: agent-end
     scope: main
     maxNotesPerUpdate: 2

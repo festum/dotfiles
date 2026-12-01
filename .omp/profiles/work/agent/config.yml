@@ -1,11 +1,14 @@
 setupVersion: 3
-defaultThinkingLevel: mediam
+defaultThinkingLevel: high
 hideThinkingBlock: true
 omitThinking: true
+textVerbosity: low
+personality: pragmatic
 enabledModels:
   - bifrost/**
-  - cursor/default
+  - cursor/composer-2.5
   - cursor/grok-4.7-medium
+  - cursor/gpt-5.6-luna
   - cursor/claude-opus-5.5-thinking-max
   - anthropic/claude-sonnet-5-5
   - anthropic/claude-opus-5-5
@@ -14,50 +17,43 @@ enabledModels:
   - google-antigravity/claude-sonnet-4-6
   - google-antigravity/gpt-oss-120b
 modelRoles:
+  default: cursor/composer-2.5:high
   advisor: bifrost/opencode-go/canary:high
-  default: bifrost/opencode-go/free
-  plan: bifrost/opencode-go/canary
-prewalk.enabled: true
+  plan: bifrost/opencode-go/muse-spark-1.3-contributor:xhigh
+  smol: bifrost/opencode-go/main:low
+  title: bifrost/opencode-go/main
 advisor:
   enabled: true
   reviewInterval: 3
   reviewMode: agent-end
-checkpoint.enabled: false
 edit:
   modelVariants:
     bifrost/: replace
-plan.defaultOnStartup: true
 hindsight:
   apiUrl: https://hindsight.bombay-city.ts.net
   bankId: claude-ppro
   scoping: global
   recallTimeoutMs: 180000
-compaction.supersedeReads: false
-providers.streamIdleTimeoutSeconds: 120
-startup.quiet: true
-textVerbosity: low
-personality: pragmatic
+  requestTimeoutMs: 30000
+  reflectTimeoutMs: 120000
 statusLine:
   preset: compact
   compactThinkingLevel: true
   separator: powerline-thin
   contextLine: percentage
-retry.maxRetries: 2
 tools:
-  artifactSpillThreshold: 20
+  artifactSpillThreshold: 8
   artifactHeadBytes: 10
   artifactTailBytes: 10
-composer.shape: borderless
+  intentTracing: false
 tui:
   textSizing: true
   renderMermaid: true
   tight: true
   imeSafeCursor: true
-task.showResolvedModelBadge: true
 theme:
   dark: dark-abyss
   light: light-poimandres
-browser.relay: true
 dev:
   autoqaConsent: granted
 providers:
@@ -65,11 +61,29 @@ providers:
   streamIdleTimeoutSeconds: 120
 memory:
   backend: hindsight
-  hindsight:
-    bankId: claude-ppro
-    scoping: global
-    retainEveryNTurns: 10
-    retainOverlapTurns: 5
-    recallBudget: low
 update:
   auto: auto
+prewalk:
+  enabled: true
+  into: "@default:low"
+plan:
+  defaultOnStartup: true
+compaction:
+  supersedeReads: false
+composer:
+  shape: borderless
+  predictions: false
+recap:
+  enabled: false
+retry:
+  maxRetries: 2
+task:
+  showResolvedModelBadge: true
+startup:
+  quiet: true
+browser:
+  relay: true
+async:
+  widgets: false
+title:
+  generator: fork

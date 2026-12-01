@@ -12,7 +12,7 @@ instructions: |
 
 advisors:
   - name: gate
-    model: cursor/grok-4.7-medium
+    model: cursor/gpt-5.6-luna
     reviewMode: agent-end
     scope: main
     maxNotesPerUpdate: 3
