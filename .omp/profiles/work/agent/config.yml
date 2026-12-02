@@ -36,6 +36,9 @@ hindsight:
   recallTimeoutMs: 180000
   requestTimeoutMs: 30000
   reflectTimeoutMs: 120000
+  retainEveryNTurns: 10
+  retainOverlapTurns: 3
+  recallBudget: low
 statusLine:
   preset: compact
   compactThinkingLevel: true
@@ -67,7 +70,7 @@ prewalk:
   enabled: true
   into: "@default:low"
 plan:
-  defaultOnStartup: true
+  defaultOnStartup: false
 compaction:
   supersedeReads: false
 composer:

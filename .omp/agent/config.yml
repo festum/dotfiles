@@ -29,6 +29,9 @@ hindsight:
   recallTimeoutMs: 180000
   requestTimeoutMs: 30000
   reflectTimeoutMs: 120000
+  retainEveryNTurns: 10
+  retainOverlapTurns: 3
+  recallBudget: low
 statusLine:
   preset: compact
   compactThinkingLevel: true
@@ -41,6 +44,7 @@ tools:
   artifactSpillThreshold: 20
   artifactHeadBytes: 10
   artifactTailBytes: 10
+  intentTracing: false
 tui:
   textSizing: true
   renderMermaid: true
@@ -79,3 +83,5 @@ recap:
   enabled: false
 title:
   generator: fork
+async:
+  widgets: false

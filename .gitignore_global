@@ -138,3 +138,5 @@ db.sqlite3*
 .aider.*
 
 **/.claude/
+
+**/.claude/settings.local.json

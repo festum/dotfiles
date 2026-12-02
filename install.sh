@@ -209,6 +209,15 @@ if [[ -d $DOTFILES_DIR/.omp/profiles ]]; then
   done < <(find "$DOTFILES_DIR/.omp/profiles" -mindepth 2 -maxdepth 2 -type d -name agent -print0)
 fi
 
+# The home profile has no tracked directory of its own; it reuses the default
+# agent config under ~/.omp/agent.
+if [[ -d $HOME/.omp/agent ]]; then
+  mkdir -p "$HOME/.omp/profiles/home/agent"
+  for f in config.yml models.yml WATCHDOG.yml; do
+    ensure_link "$DOTFILES_DIR/.omp/agent/$f" "$HOME/.omp/profiles/home/agent/$f"
+  done
+fi
+
 # OMP reads agent configs under ~/.omp/agent or ~/.omp/profiles/<name>/agent.
 # A top-level ~/.omp/config.yml is leftover/misleading; retire it if present.
 if [[ -e $HOME/.omp/config.yml || -L $HOME/.omp/config.yml ]]; then
