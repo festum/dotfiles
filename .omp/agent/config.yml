@@ -6,15 +6,19 @@ textVerbosity: low
 personality: pragmatic
 enabledModels:
   - bifrost/**
-  - mlx/**
+  - opencode-go/**
 modelRoles:
-  default: bifrost/opencode-go/main
-  plan: bifrost/opencode-go/muse-spark-1.3-contributor:xhigh
-  advisor: bifrost/opencode-go/muse-spark-1.3-contributor
-  smol: bifrost/opencode-go/main:low
-  commit: bifrost/opencode-go/hy4-flash
-  vision: bifrost/opencode-go/mimo-v2.6-flash
-  title: bifrost/opencode-go/main
+  default: bifrost/opencode-go/deepseek-v4.1-flash:low
+  task:    bifrost/opencode-go/muse-ember-1.1:medium
+  smol:    bifrost/opencode-go/muse-ember-1.1:medium
+  slow:    bifrost/opencode-go/minimax-m4:high
+  plan:    bifrost/opencode-go/deepseek-v4.1-flash:high
+  advisor: bifrost/opencode-go/muse-ember-1.1:low
+  vision:  bifrost/opencode-go/muse-ember-1.1:medium
+  memory:  bifrost/opencode-go/muse-ember-1.1:low
+  commit:  bifrost/opencode-go/hy4-flash:low
+  tiny:    bifrost/opencode-go/hy4-flash:low
+  judge:   bifrost/gemini/gemini-decision-1
 advisor:
   enabled: true
   reviewInterval: 3

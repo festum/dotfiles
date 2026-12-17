@@ -5,6 +5,7 @@ load_plugins {
         hide_frame_except_for_scroll     "true"
         hide_frame_except_for_fullscreen "true"
     }
+    "zellij:link"
 }
 
 keybinds clear-defaults=true {
@@ -262,12 +263,6 @@ plugins {
     }
 }
 
-// Plugins to load in the background when a new session starts
-// eg. "file:/path/to/my-plugin.wasm"
-// eg. "https://example.com/my-plugin.wasm"
-load_plugins {
-    zellij:link
-}
 web_client {
     font "monospace"
 }
@@ -414,14 +409,14 @@ default_mode "locked"
 //   - true (default)
 //   - false
 //
-// session_serialization false
+session_serialization true
 
 // Whether pane viewports are serialized along with the session, default is false
 // Options:
 //   - true
 //   - false (default)
 //
-// serialize_pane_viewport false
+serialize_pane_viewport true
 
 // Scrollback lines to serialize along with the pane viewport when serializing sessions, 0
 // defaults to the scrollback size. If this number is higher than the scrollback size, it will

@@ -612,7 +612,8 @@ i2pdf() { sh -c "gs -sDEVICE=pdfwrite -dNOPAUSE -dBATCH -o converted_from_images
 spull() { local b=$(basename "$2"); [[ "$2" == */ ]] && ssh "$1" "tar -czf - -C '$(dirname "$2")' '$b'" > "./$b.tar.gz" || ssh "$1" "cat '$2'" > "./$b"; }
 spush() { if [[ "$1" == *.tar.gz ]]; then ssh "$2" "mkdir -p \"$3\" && tar -xzf - -C \"$3\"" < "$1"; else ssh "$2" "mkdir -p \"$3\" && cat > \"$3/${1##*/}\"" < "$1"; fi; }
 
-sshlo(){ ssh-add -l >/dev/null 2>&1 && return; [ -n "$SSH_AUTH_SOCK" ] || eval "$(ssh-agent -s)" >/dev/null; for k in "$HOME"/.ssh/id_*; do [ -f "$k" ] || continue; case "$k" in *.pub) continue ;; esac; case "$(uname -s)" in Darwin) ssh-add --apple-use-keychain "$k" ;; *) ssh-add "$k" ;; esac; done; }
+_sshlo_ok(){ local t rc; [ -S "$1" ] || return 1; t=$(command -v timeout 2>/dev/null); if [ -n "$t" ]; then env SSH_AUTH_SOCK="$1" "$t" 1 ssh-add -l >/dev/null 2>&1; rc=$?; else env SSH_AUTH_SOCK="$1" ssh-add -l >/dev/null 2>&1; rc=$?; fi; [ "$rc" -eq 0 ] || [ "$rc" -eq 1 ]; }
+sshlo(){ if [ -n "$ZSH_VERSION" ]; then setopt local_options null_glob; fi; local s k; if [ -n "$SSH_AUTH_SOCK" ] && _sshlo_ok "$SSH_AUTH_SOCK" && SSH_AUTH_SOCK="$SSH_AUTH_SOCK" ssh-add -l >/dev/null 2>&1; then return; fi; for s in "$HOME"/.ssh/agent/s.*; do [ -S "$s" ] || continue; if _sshlo_ok "$s"; then export SSH_AUTH_SOCK="$s"; break; fi; done; if ! _sshlo_ok "$SSH_AUTH_SOCK"; then eval "$(ssh-agent -s)" >/dev/null; fi; if ! ssh-add -l >/dev/null 2>&1; then for k in "$HOME"/.ssh/id_*; do [ -f "$k" ] || continue; case "$k" in *.pub) continue ;; esac; case "$(uname -s)" in Darwin) ssh-add --apple-use-keychain "$k" ;; *) ssh-add "$k" ;; esac; done; fi; }
 
 # enable color support of ls and also add handy aliases
 if is_runnable dircolors; then
